@@ -1060,3 +1060,93 @@ transform: scale(1.1);}
 
 
 
+
+/* ------------------------------------------------------------------
+   Image + overlay alignment fix
+   Every badge now shares the photo's own grid cell, so it is placed
+   against the photo's edges at any width instead of against a wrapper
+   that is taller or wider than the photo.
+   ------------------------------------------------------------------ */
+
+/* 1) Featured property cards ---------------------------------------
+   The card becomes a two-row grid: row 1 is the photo, row 2 the text.
+   The three badges share row 1's cell with the photo, so start/end mean
+   the photo's own corners. This replaces the hard-coded `top: 400px` on
+   .bottom-left-img, which only lined up with the photo near 1440px. */
+#Featured-Properties .my-Featured .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+#Featured-Properties .my-Featured .card > .card-img-top { grid-area: 1 / 1; }
+#Featured-Properties .my-Featured .card > .card-body     { grid-area: 2 / 1; }
+
+#Featured-Properties .my-Featured .card > .top-right-img,
+#Featured-Properties .my-Featured .card > .top-left-img,
+#Featured-Properties .my-Featured .card > .bottom-left-img {
+  grid-area: 1 / 1;
+  position: relative; /* keeps the grid placement, and paints above a positioned photo */
+  inset: auto;        /* cancels the old top/right/bottom values */
+  z-index: 1;
+  align-self: start;
+  justify-self: start;
+  margin: 10px;
+}
+#Featured-Properties .my-Featured .card > .top-right-img { justify-self: end; }
+#Featured-Properties .my-Featured .card > .bottom-left-img { align-self: end; }
+
+/* 2) Service photos (Our Services tabs) ----------------------------
+   The column becomes a one-cell grid whose cell is exactly the photo's
+   box: 75% of the column (the photo's w-75 width) plus the photo's own
+   20px side margins. The badge sits in that same cell, so it is placed
+   from the photo's edges instead of from the taller, wider column. */
+.img-our, .img-our1 {
+  display: grid;
+  grid-template-columns: calc(75% + 40px);
+  align-content: start;
+  justify-content: start;
+}
+.img-our > img, .img-our1 > img {
+  grid-area: 1 / 1;
+  width: calc(100% - 40px) !important; /* beats Bootstrap's .w-75; keeps the same 75% width */
+  margin: 20px;
+}
+
+.img-our > .p-img, .img-our1 > .p-img,
+.img-our > .p-img1, .img-our1 > .p-img1,
+.img-our > .p-img2, .img-our1 > .p-img2,
+.img-our > .p-img3, .img-our1 > .p-img3,
+.img-our > .p-img4, .img-our1 > .p-img4 {
+  grid-area: 1 / 1;
+  position: relative; /* keeps the grid placement, and paints above the photo */
+  inset: auto;        /* cancels the old bottom/left/right values */
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  margin: 40px; /* 20px photo margin + 20px inside the photo */
+  max-width: calc(100% - 80px); /* a long badge wraps instead of running past the photo */
+}
+.img-our > .p-img1, .img-our1 > .p-img1,
+.img-our > .p-img3, .img-our1 > .p-img3 { justify-self: end; }
+
+/* Very narrow phones: pull the badges nearer the photo edge so a tall badge
+   still fits inside a short photo (15% / Avg. Time to Sell at 360px). */
+@media (max-width: 400px) {
+  .img-our > .p-img, .img-our1 > .p-img,
+  .img-our > .p-img1, .img-our1 > .p-img1,
+  .img-our > .p-img2, .img-our1 > .p-img2,
+  .img-our > .p-img3, .img-our1 > .p-img3,
+  .img-our > .p-img4, .img-our1 > .p-img4 {
+    margin: 24px;
+    max-width: calc(100% - 48px);
+  }
+}
+
+/* Below 360px even the photo is shorter than that badge, so it shrinks a
+   little to stay inside instead of hanging over the photo's top edge. */
+@media (max-width: 360px) {
+  .img-our > .p-img3, .img-our1 > .p-img3 {
+    padding: 14px;
+    font-size: 15px;
+  }
+}
