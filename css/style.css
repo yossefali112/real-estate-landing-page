@@ -1150,3 +1150,164 @@ transform: scale(1.1);}
     font-size: 15px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Mobile pass, Dec 10 night
+   1) The fixed navbar stays above the page, and its links sit one
+      under another on phones and tablets instead of a tight row.
+   2) Header stats: two per row with two underneath.
+   3) The Send Message button at the bottom is bigger on phones.
+   4) Guard: an overlay badge can never grow past its photo.
+   ------------------------------------------------------------------ */
+
+/* 1a) the bar always paints on top, so a badge scrolling past it can
+   never cover the EliteHomes logo */
+nav.navbar.navbar-expand-lg {
+  z-index: 1030;
+}
+
+@media (max-width: 991.98px) {
+  /* 1b) one link per row, full width, comfortable spacing */
+  nav.navbar .navbar-collapse {
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+
+  nav.navbar .navbar-nav {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: .35rem;
+    padding-block: .5rem;
+  }
+
+  nav.navbar .navbar-nav > .nav-item {
+    width: 100%;
+  }
+
+  nav.navbar .navbar-nav > .nav-item > .nav-link {
+    display: block;
+    width: 100%;
+    padding: .6rem .25rem;
+    text-align: left;
+  }
+
+  nav.navbar .navbar-nav > .nav-item > .nav-link.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* the Properties mega menu drops into one column, never wider than the screen */
+  nav.navbar .dropdown-menu.mega-menu {
+    width: 100% !important;
+    max-width: 100%;
+    padding: .75rem;
+    border: 0;
+    box-shadow: none;
+  }
+
+  nav.navbar .mega-menu .container {
+    padding-inline: 0;
+  }
+}
+
+/* 2) stats: two and two instead of four in a row */
+@media (max-width: 767.98px) {
+  .bottom-header {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+    justify-content: stretch !important;
+    text-align: center;
+    padding-block: .5rem;
+  }
+
+  .bottom-header > div {
+    min-width: 0;
+  }
+
+  .bottom-header h3 {
+    font-size: 26px;
+  }
+
+  .bottom-header p {
+    font-size: 15px;
+    margin-bottom: 0;
+  }
+}
+
+/* 3) the bottom button, a bit bigger on phones */
+@media (max-width: 767.98px) {
+  .button-get {
+    justify-content: center;
+  }
+
+  .button-get button {
+    width: 100%;
+    max-width: 22rem;
+    padding: 1rem 1.75rem;
+    font-size: 1.6rem;
+  }
+}
+
+/* 4) badge guard: no badge can grow wider than the photo it sits on */
+#Featured-Properties .my-Featured .card > .top-right-img,
+#Featured-Properties .my-Featured .card > .top-left-img,
+#Featured-Properties .my-Featured .card > .bottom-left-img {
+  max-width: calc(100% - 20px);
+}
+
+/* the last three service tabs get the same photo-anchored placement the
+   first two already had, so their badges stay on the photo at any width */
+.img-our2, .img-our3, .img-our4 {
+  display: grid;
+  grid-template-columns: calc(75% + 40px);
+  align-content: start;
+  justify-content: start;
+}
+
+.img-our2 > img, .img-our3 > img, .img-our4 > img {
+  grid-area: 1 / 1;
+  width: calc(100% - 40px) !important;
+  margin: 20px;
+}
+
+.img-our2 > .p-img2, .img-our3 > .p-img3, .img-our4 > .p-img4 {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  margin: 40px;
+  max-width: calc(100% - 80px);
+}
+
+.img-our3 > .p-img3 {
+  justify-self: end;
+}
+
+@media (max-width: 400px) {
+  .img-our2 > .p-img2, .img-our3 > .p-img3, .img-our4 > .p-img4 {
+    margin: 24px;
+    max-width: calc(100% - 48px);
+  }
+}
+
+/* 4b) on phones the service stat card was nearly the size of the photo.
+   Smaller type and padding keep the photo visible around it. */
+@media (max-width: 767.98px) {
+  .p-img, .p-img1, .p-img2, .p-img3, .p-img4 {
+    padding: 14px 16px;
+  }
+
+  .p-img h3, .p-img1 h3, .p-img2 h3, .p-img3 h3, .p-img4 h3 {
+    font-size: 22px;
+  }
+
+  .p-img p, .p-img1 p, .p-img2 p, .p-img3 p, .p-img4 p {
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+}
